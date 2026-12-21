@@ -1,0 +1,57 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Об авторе — Персональный блог{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card post-card p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                     style="width: 64px; height: 64px; font-size: 1.6rem;">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                    <h1 class="h3 fw-bold mb-1">Об авторе</h1>
+                    <p class="text-muted mb-0">Автор блога: Doula &middot; Студент-разработчик</p>
+                </div>
+            </div>
+
+            <p class="lead">
+                Привет! Меня зовут Doula, и это мой персональный блог о разработке программного
+                обеспечения, математике и анализе данных.
+            </p>
+            <p class="text-secondary">
+                Я изучаю программирование на Python, веб-разработку на Django, статистическое
+                обучение и численные методы. Этот проект создан в рамках учебного курса по
+                технологии разработки программного обеспечения с акцентом на чистую архитектуру
+                MVT, нормализованную базу данных и удобный пользовательский интерфейс.
+            </p>
+
+            <div class="row g-3 my-3">
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3 text-center">
+                        <div class="fs-3 fw-bold text-primary">{{ total_posts }}</div>
+                        <div class="small text-muted">Опубликованных записей</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3 text-center">
+                        <div class="fs-3 fw-bold text-primary">{{ total_categories }}</div>
+                        <div class="small text-muted">Категорий в блоге</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3 d-flex flex-wrap gap-2">
+                <a href="{% url 'blog:post_list' %}" class="btn btn-primary">
+                    Читать записи
+                </a>
+                <a href="{% url 'blog:contact' %}" class="btn btn-outline-secondary">
+                    Связаться со мной
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

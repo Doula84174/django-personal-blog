@@ -1,0 +1,59 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Контакты — Персональный блог{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card post-card p-4 h-100">
+            <h1 class="h3 fw-bold mb-3">Контакты</h1>
+            <p class="text-secondary mb-4">
+                Если у вас есть вопросы по статьям, предложения по проектам или идеи для новых тем —
+                напишите мне через форму или по указанным ниже контактам.
+            </p>
+
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex align-items-center gap-2">
+                    <i class="bi bi-envelope-fill text-primary fs-5"></i>
+                    <span><strong>Email:</strong> ddd1@gmail.com</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                    <i class="bi bi-telegram text-primary fs-5"></i>
+                    <span><strong>Telegram:</strong> @doula_dev</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                    <i class="bi bi-github text-primary fs-5"></i>
+                    <span><strong>GitHub:</strong> github.com/Doula84174</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card post-card p-4">
+            <h2 class="h4 fw-bold mb-3">Написать сообщение</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ field.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send me-1"></i>Отправить сообщение
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
